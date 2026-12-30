@@ -2,6 +2,12 @@
 
 Zwölf Brett-, Karten- und Würfelspiele online gegen echte Menschen, dazu ein Marktplatz für Minecraft-Schematics und Map Arts.
 
+## Online stellen
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/anasrbayti1-del/hugogames)
+
+Der kostenlose Plan ist zum Ausprobieren: Er schläft nach 15 Minuten ohne Besuch ein, und bei jedem Neustart gehen Konten und Uploads verloren.
+
 ## Starten
 
 Du brauchst [Node.js](https://nodejs.org) ab Version 22.13. Alles andere liegt bei.

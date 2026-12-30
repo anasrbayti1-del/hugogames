@@ -6,7 +6,7 @@ export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 if (existsSync(resolve(ROOT, '.env'))) process.loadEnvFile(resolve(ROOT, '.env'));
 
 const env = process.env;
-const origin = (env.PUBLIC_ORIGIN || `http://localhost:${env.PORT || 3000}`).replace(/\/$/, '');
+const origin = (env.PUBLIC_ORIGIN || env.RENDER_EXTERNAL_URL || `http://localhost:${env.PORT || 3000}`).replace(/\/$/, '');
 
 export const config = {
   port: Number(env.PORT || 3000),

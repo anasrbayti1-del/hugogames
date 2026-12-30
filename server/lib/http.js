@@ -38,6 +38,8 @@ setInterval(() => { const n = Date.now(); for (const [k, e] of hits) if (e.until
 
 export function clientIp(req) {
   if (config.trustProxy) {
+    // Bei Render steht Cloudflare davor und setzt diese Kopfzeile selbst.
+    if (process.env.RENDER && req.headers['cf-connecting-ip']) return String(req.headers['cf-connecting-ip']);
     // Der letzte Eintrag stammt vom eigenen Proxy, frühere kann der Client fälschen.
     const f = String(req.headers['x-forwarded-for'] || '').split(',').pop().trim();
     if (f) return f;

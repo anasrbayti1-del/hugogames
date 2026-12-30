@@ -1,0 +1,21 @@
+# Startet HugoGames auf render.com direkt aus dem GitHub-Repo.
+# shortcut: kostenloser Plan ohne festen Speicher, Konten und Uploads gehen bei jedem Neustart verloren. Für echten Betrieb bezahlten Plan mit disk und DATA_DIR nutzen.
+services:
+  - type: web
+    name: hugogames
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - { key: NODE_VERSION, value: "22" }
+      - { key: TRUST_PROXY, value: "1" }
+      - { key: HOSTING_PROVIDER, value: Render }
+      - { key: OPERATOR_COUNTRY, value: Deutschland }
+      # Fragt Render beim Einrichten ab, damit sie nicht im öffentlichen Repo stehen.
+      - { key: OPERATOR_NAME, sync: false }
+      - { key: OPERATOR_STREET, sync: false }
+      - { key: OPERATOR_CITY, sync: false }
+      - { key: OPERATOR_EMAIL, sync: false }
