@@ -1,0 +1,14 @@
+services:
+  hugogames:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment: { PORT: 3000, TRUST_PROXY: 1, PUBLIC_ORIGIN: "https://${HUGO_DOMAIN}" }
+    volumes: ["hugo-data:/app/data"]
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    command: caddy reverse-proxy --from ${HUGO_DOMAIN} --to hugogames:3000
+    volumes: ["caddy-data:/data"]
+volumes: { hugo-data: {}, caddy-data: {} }

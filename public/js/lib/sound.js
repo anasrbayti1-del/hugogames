@@ -1,0 +1,6 @@
+// Kurze Klänge aus dem Browser selbst, ohne Audiodateien
+import { prefs } from './prefs.js';
+let ctx; addEventListener('pointerdown', () => { ctx ??= new AudioContext(); if (ctx.state === 'suspended') ctx.resume(); }, { passive: true });
+function tone(f, at, len, type = 'triangle', vol = 0.12, to = f) { const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + at; o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(to, t + len); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0008, t + len); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + len); }
+const S = { place: () => tone(340, 0, 0.09, 'triangle', 0.2, 170), turn: () => { tone(520, 0, 0.1); tone(780, 0.09, 0.16); }, dice: () => { for (let i = 0; i < 7; i++) tone(240 + Math.random() * 200, i * 0.07 + Math.random() * 0.03, 0.05, 'square', 0.05, 130); }, win: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.11, 0.3)), lose: () => [392, 330, 262].forEach((f, i) => tone(f, i * 0.16, 0.3)), ping: () => tone(880, 0, 0.22, 'sine', 0.1), number: () => tone(620, 0, 0.08, 'sine', 0.08) };
+export const play = (n) => { if (ctx?.state === 'running' && prefs().sound) S[n]?.(); };
